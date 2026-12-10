@@ -8,5 +8,4 @@ page_builder:
   -
     id: shop-section
     type: shop_listing
-    layout: grid
 ---

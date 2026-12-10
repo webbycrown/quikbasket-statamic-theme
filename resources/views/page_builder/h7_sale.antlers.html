@@ -10,7 +10,7 @@
                 <p class="sm:text-start text-center 2xl:text-[20px] lg:text-lg text-base">{{ text }}</p>
                 <div class="flex gap-[20px] items-center justify-between xl:mb-2">
                     <h4 class="1xl:text-[25px] sm:text-[22px] text-[20px] leading-9">{{ price }}</h4>
-                    <h4 class="line-through text-gray-800/50 decoration-gray-800/40 1xl:text-[25px] sm:text-[22px] text-[20px] leading-9">{{ compare_price }}</h4>
+                    {{ if compare_price }}<h4 class="line-through text-gray-800/50 decoration-gray-800/40 1xl:text-[25px] sm:text-[22px] text-[20px] leading-9">{{ compare_price }}</h4>{{ /if }}
                 </div>
                 <a href="{{ button_url }}" class="all-btn">{{ button_label }}</a>
             </div>

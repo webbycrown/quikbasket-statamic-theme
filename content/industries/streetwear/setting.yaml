@@ -1,14 +1,25 @@
 industry: streetwear
-industry_label: 'Streetwear shop'
-theme_color: '#DC2626'
-theme_color_soft: '#FEE2E2'
-theme_color_dark: '#B91C1C'
-seo_description: 'A streetwear demo catalogue. Nothing is charged.'
-hero_eyebrow: 'Street edit live'
-hero_heading: 'Graphic tees, denim, and trainers'
-hero_text: 'A street-ready edit of layers and footwear. Send an inquiry — nothing is charged.'
-hero_image: image/streetwear-hero.jpg
-about_heading: 'Streetwear Unveiled: Layers for the City'
-about_image: image/streetwear-about-1.jpg
-about_image_two: image/streetwear-about-2.jpg
-video_image: image/streetwear-video.jpg
+industry_label: Streetwear shop
+settings:
+  site_name: Quikbasket Streetwear
+  industry: streetwear
+  industry_label: Streetwear shop
+  logo: image/streetwear-logo.svg
+  logo_white: image/streetwear-logo-white.svg
+  footer_logo: image/streetwear-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Streetwear. All rights reserved.
+  seo_description: 'A demo streetwear shop: tees, hoodies, denim, jackets and trainers. Inquiry only — nothing is charged.'
+  theme_color: '#DC2626'
+  theme_color_soft: '#FEE2E2'
+  theme_color_dark: '#B91C1C'
+  invoice_color: '#DC2626'
+  nav_new: New Drops
+  footer_photos:
+  - image/catalogues/streetwear/graphic-tee.webp
+  - image/catalogues/streetwear/heavy-hoodie.webp
+  - image/catalogues/streetwear/cargo-pants.webp
+  - image/catalogues/streetwear/coach-jacket.webp
+  - image/catalogues/streetwear/high-tops.webp
+  - image/catalogues/streetwear/long-sleeve.webp
+  popup_image: image/catalogues/streetwear/scene-1.webp
+  header_image: image/catalogues/streetwear/zip-hoodie.webp

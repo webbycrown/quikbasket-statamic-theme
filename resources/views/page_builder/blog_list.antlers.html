@@ -70,111 +70,15 @@
 
                                 <div class="mb-2">
                                     <ul class="1xl:space-y-2 space-y-1">
-                                        <li class="group">
-                                            <input id="1" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="1" />
-                                            <label for="1"
-                                                class="cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">
-                                                        Trending</div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(344)
-                                                    </div>
-                                                </div>
-                                            </label>
+                                        {{ taxonomy:categories }}
+                                        <li>
+                                            <a href="{{ url }}"
+                                                class="cursor-pointer hover:bg-violet-900 hover:text-white w-full inline-flex items-center justify-between pe-2 py-1 text-gray-800">
+                                                <span class="1xl:text-base text-sm font-normal">{{ title }}</span>
+                                                <span class="1xl:text-base text-sm font-normal">({{ entries | count }})</span>
+                                            </a>
                                         </li>
-                                        <li class="group">
-                                            <input id="2" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="2" />
-                                            <label for="2"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">
-                                                        Best Sellers
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(56)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="3" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="3" />
-                                            <label for="3"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">Shoes
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(66)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="4" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="4" />
-                                            <label for="4"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">
-                                                        Jewellery</div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(345)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="5" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="5" />
-                                            <label for="5"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">Dress
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(256)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="6" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="6" />
-                                            <label for="6"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">Coat
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(333)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="7" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="7" />
-                                            <label for="7"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">Sweater
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(56)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="8" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="8" />
-                                            <label for="8"
-                                                class=" cursor-pointer w-full inline-flex items-center justify-between py-1 text-gray-800 group-hover:text-violet-900 peer-checked:text-violet-900 group-hover:px-2 peer-checked:px-2 transition-all ease-in-out">
-                                                <div class="flex items-center justify-between w-full">
-                                                    <div class="1xl:text-base text-sm font-normal">Bags
-                                                    </div>
-                                                    <div class="1xl:text-base text-sm font-normal ">(777)
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </li>
+                                        {{ /taxonomy:categories }}
                                     </ul>
                                 </div>
                             </div>
@@ -197,103 +101,12 @@
 
                                 <div class="mb-2">
                                     <ul class="flex flex-wrap items-center gap-2">
-                                        <li class="group">
-                                            <input id="9" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="9" />
-                                            <label for="9"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">New
-                                                        Arrivals
-                                                    </div>
-                                                </div>
-                                            </label>
+                                        {{ taxonomy:categories }}
+                                        <li>
+                                            <a href="{{ url }}"
+                                                class="rounded-full bg-violet-400 text-gray-800 hover:bg-violet-900 hover:text-white inline-flex items-center justify-center 2xl:px-[15px] px-[13px] py-[3px] 2xl:text-[15px] xl:text-sm text-[13px] font-normal">{{ title }}</a>
                                         </li>
-                                        <li class="group">
-                                            <input id="10" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="10" />
-                                            <label for="10"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Trending</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="11" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="11" />
-                                            <label for="11"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Sale</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="12" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="12" />
-                                            <label for="12"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Dress</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="13" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="13" />
-                                            <label for="13"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Best Seller</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="14" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="14" />
-                                            <label for="14"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Footwear</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="15" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="15" />
-                                            <label for="15"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Casual Wear</div>
-                                                </div>
-                                            </label>
-                                        </li>
-                                        <li class="group">
-                                            <input id="16" type="checkbox" class="hidden peer"
-                                                name="preferred_activities[]" value="16" />
-                                            <label for="16"
-                                                class="cursor-pointer group-hover:bg-violet-900 group-hover:text-white rounded-full bg-violet-400 text-gray-800 inline-flex items-center justify-center peer-checked:border-violet-400 peer-checked:bg-violet-900 peer-checked:text-white">
-                                                <div
-                                                    class="flex items-center justify-between w-full 2xl:px-[15px] px-[13px] py-[3px]">
-                                                    <div class="2xl:text-[15px] xl:text-sm text-[13px] font-normal">
-                                                        Luxury</div>
-                                                </div>
-                                            </label>
-                                        </li>
+                                        {{ /taxonomy:categories }}
                                     </ul>
                                 </div>
                             </div>
@@ -301,195 +114,14 @@
                             <!-- Instagram -->
                             <div class="2xl:mb-6 2xl:pt-6 mb-5 xl:pt-5 pt-3 border-t border-gray-400/20">
                                 <div class="flex items-center justify-between w-full xl:mb-5 mb-2">
-                                    <h3 class="xl:text-[20px] text-lg font-normal">Instagram</h3>
+                                    <h3 class="xl:text-[20px] text-lg font-normal">{{ setting:instagram_heading or "Instagram" }}</h3>
                                     <hr class="w-4 border" />
                                 </div>
 
                                 <div class="grid 1xl:gap-[9px] gap-[7px] 2xl:grid-cols-4 grid-cols-3">
-
-                                    <!-- 1ST CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 1.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <!-- 2ND CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 2.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <!-- 3RD CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 3.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <!-- 4TH CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 4.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-
-
-                                    <!-- 5TH CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 5.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <!-- 6TH CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 6.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover object-right">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <!-- 7TH CARD -->
-                                    <div class="group">
-                                        <div class="relative">
-                                            <div
-                                                class="relative w-full h-full before:block before:content-[''] before:pt-full">
-                                                <img decoding="async" loading="lazy" src="/assets/image/blog detail 7.webp"
-                                                    alt="POST"
-                                                    class="z-0 absolute top-0 bottom-0 left-0 right-0 h-full w-full object-cover object-right">
-                                            </div>
-                                            <a href="https://www.instagram.com/" class="absolute flex items-center justify-center w-full h-full top-0 opacity-0 group-hover:opacity-100 
-                                                 transition-all ease-in-out duration-300 bg-black/45">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                    viewBox="0 0 24 24">
-                                                    <g fill="none" stroke="white" stroke-width="1.5">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8" />
-                                                        <path
-                                                            d="M3 16V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="m17.5 6.51l.01-.011" />
-                                                    </g>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
+                                    {{ setting:footer_photos }}
+                                    {{ partial:partials/blog-ig-tile }}
+                                    {{ /setting:footer_photos }}
                                 </div>
                             </div>
                         </div>

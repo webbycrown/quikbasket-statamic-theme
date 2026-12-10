@@ -8661,9 +8661,6 @@ video {
 .bg-opacity-75 {
   --tw-bg-opacity: 0.75;
 }
-.bg-\[url\(\'\/layouts\/image\/offer-bg\.webp\'\)\] {
-  background-image: url('/assets/image/offer-bg.webp');
-}
 .bg-gradient-to-b {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }

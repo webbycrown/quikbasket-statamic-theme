@@ -170,25 +170,16 @@ tabs:
             field: { type: text, display: 'Pages mega-menu label' }
           -
             handle: nav_new
-            field: { type: text, display: 'Nav · New' }
+            field:
+              type: text
+              display: 'Nav · New'
+              instructions: 'Label for the all-categories drop-down. The other drop-downs list the Categories terms.'
           -
-            handle: nav_best
-            field: { type: text, display: 'Nav · Best' }
+            handle: header_image
+            field: { type: assets, container: assets, max_files: 1, display: 'Sidebar menu image' }
           -
-            handle: nav_group
-            field: { type: text, display: 'Nav · Group' }
-          -
-            handle: nav_line1
-            field: { type: text, display: 'Nav · Line 1' }
-          -
-            handle: nav_line2
-            field: { type: text, display: 'Nav · Line 2' }
-          -
-            handle: nav_line3
-            field: { type: text, display: 'Nav · Line 3' }
-          -
-            handle: nav_line4
-            field: { type: text, display: 'Nav · Line 4' }
+            handle: popup_image
+            field: { type: assets, container: assets, max_files: 1, display: 'Popup image' }
           -
             handle: popup_heading
             field: { type: text, display: 'Popup heading' }

@@ -7,7 +7,7 @@
                 <div
                     class="bg-white shadow-lg max-w-[95%] lg:w-[800px] lg:h-[500px] sm:h-[400px] h-full w-[700px] max-h-[95%] flex sm:flex-row flex-col overflow-y-auto popup-content">
                     <div class="relative sm:h-full h-[375px] sm:w-1/2 w-full">
-                        <img src="/assets/image/popup.webp" class="w-full h-full object-cover" />
+                        {{ if setting:popup_image }}<img src="{{ partial:partials/media-url :file="setting:popup_image" }}" alt="" class="w-full h-full object-cover" />{{ /if }}
                     </div>
                     <div class="flex flex-col text-center p-4 bg-white sm:w-1/2 w-full">
                         <button id="closeModal" class="w-auto ml-auto">

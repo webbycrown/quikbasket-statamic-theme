@@ -7,9 +7,9 @@ use Illuminate\Console\Command;
 
 class SetupIndustryCommand extends Command
 {
-    protected $signature = 'quikbasket:setup {industry : fashion|menswear|womenswear|kids|streetwear|jewellery|beauty|accessories|homeware} {--force : Replace products and journal entries without asking}';
+    protected $signature = 'quikbasket:setup {industry : fashion|menswear|womenswear|kids|streetwear|jewellery|beauty|accessories|homeware} {--force : Apply without asking}';
 
-    protected $description = 'Apply a Quikbasket catalogue demo pack.';
+    protected $description = 'Apply a Quikbasket catalogue demo pack (content files only; images are never overwritten).';
 
     public function handle(): int
     {
@@ -20,11 +20,14 @@ class SetupIndustryCommand extends Command
             return self::FAILURE;
         }
 
-        if (! $this->option('force') && ! $this->confirm(
-            "This deletes every product and journal entry, then replaces them with the {$industry} demo pack. Continue?",
-            false
-        )) {
-            $this->warn('Cancelled. Products and journal entries were not changed.');
+        $this->line("The {$industry} demo pack makes these changes:");
+        foreach (QuikbasketIndustry::summary($industry) as $line) {
+            $this->line('  - '.$line);
+        }
+        $this->line('Edits you made to those entries, terms, pages and fields are lost. Run quikbasket:setup fashion to return to the shipped site.');
+
+        if (! $this->option('force') && ! $this->confirm('Continue?', false)) {
+            $this->warn('Cancelled. Nothing was changed.');
 
             return self::FAILURE;
         }
@@ -35,7 +38,7 @@ class SetupIndustryCommand extends Command
             return self::FAILURE;
         }
 
-        $this->info("Quikbasket catalogue set to {$industry}. Demo products and labels updated.");
+        $this->info("Quikbasket catalogue set to {$industry}.");
 
         return self::SUCCESS;
     }

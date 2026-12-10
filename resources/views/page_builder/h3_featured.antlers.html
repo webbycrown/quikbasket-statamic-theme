@@ -12,7 +12,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {{ products }}
-            <div class="filter-item shadow-sm {{ if count == 1 }}mens-wear{{ elseif count == 2 }}womens-wear{{ elseif count == 3 }}children-wear{{ elseif count == 4 }}classics-ware{{ elseif count == 5 }}mens-wear{{ elseif count == 6 }}womens-wear{{ elseif count == 7 }}children-wear{{ else }}classics-ware{{ /if }}">
+            <div class="filter-item shadow-sm{{ categories }} {{ slug }}{{ /categories }}">
                 {{ partial:partials/h3-featured-card }}
             </div>
             {{ /products }}

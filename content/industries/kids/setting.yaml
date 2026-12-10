@@ -1,14 +1,25 @@
 industry: kids
-industry_label: 'Kids shop'
-theme_color: '#EA580C'
-theme_color_soft: '#FFF1E6'
-theme_color_dark: '#C2410C'
-seo_description: 'A kids clothing demo catalogue. Nothing is charged.'
-hero_eyebrow: 'Kids edit now in'
-hero_heading: 'Easy sets for growing wardrobes'
-hero_text: 'Soft tees, dresses, and shoes for kids. Send an inquiry — nothing is charged.'
-hero_image: image/kids-hero.jpg
-about_heading: 'Kids Wear Unveiled: Soft Fabrics First'
-about_image: image/kids-about-1.jpg
-about_image_two: image/kids-about-2.jpg
-video_image: image/kids-video.jpg
+industry_label: Kidswear shop
+settings:
+  site_name: Quikbasket Kids
+  industry: kids
+  industry_label: Kidswear shop
+  logo: image/kids-logo.svg
+  logo_white: image/kids-logo-white.svg
+  footer_logo: image/kids-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Kids. All rights reserved.
+  seo_description: 'A demo kidswear shop: tees, dresses, sets, coats and shoes. Inquiry only — nothing is charged.'
+  theme_color: '#EA580C'
+  theme_color_soft: '#FFF1E6'
+  theme_color_dark: '#C2410C'
+  invoice_color: '#EA580C'
+  nav_new: New Arrivals
+  footer_photos:
+  - image/catalogues/kids/dino-tee.webp
+  - image/catalogues/kids/floral-dress.webp
+  - image/catalogues/kids/jogger-set.webp
+  - image/catalogues/kids/puffer.webp
+  - image/catalogues/kids/canvas-shoes.webp
+  - image/catalogues/kids/stripe-tee.webp
+  popup_image: image/catalogues/kids/scene-1.webp
+  header_image: image/catalogues/kids/pinafore.webp

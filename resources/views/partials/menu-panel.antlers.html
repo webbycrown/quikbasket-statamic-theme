@@ -7,8 +7,6 @@
         {{ partial:partials/home-switcher }}
     </div>
     {{ /if }}
-{{ elseif which == "h7_new" or which == "h7_best" or which == "h7_clothing" or which == "h7_tops" or which == "h7_pants" or which == "h7_outwear" or which == "h7_shoes" }}
-    {{ partial:partials/menu-panel-h7 :which="which" }}
 {{ elseif which == "mega" }}
     <div class="2xl:container grid lg:grid-cols-7 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 justify-between text-gray-700 text-sm">
         {{ partial:partials/menu-category-columns }}

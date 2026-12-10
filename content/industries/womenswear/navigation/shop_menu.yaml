@@ -1,0 +1,11 @@
+tree:
+- title: Dresses
+  url: /categories/dresses
+- title: Tops
+  url: /categories/tops
+- title: Knitwear
+  url: /categories/knitwear
+- title: Outerwear
+  url: /categories/outerwear
+- title: Shoes
+  url: /categories/shoes

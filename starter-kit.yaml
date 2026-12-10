@@ -13,6 +13,7 @@ export_paths:
   - resources/fieldsets
   - resources/forms
   - resources/views
+  - resources/tailwind
   - public/assets
   - README.md
   - THIRD_PARTY.md

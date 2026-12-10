@@ -1,14 +1,25 @@
 industry: womenswear
-industry_label: 'Womenswear shop'
-theme_color: '#9D174D'
-theme_color_soft: '#FCE8F0'
-theme_color_dark: '#7A123C'
-seo_description: 'A womenswear demo catalogue. Nothing is charged.'
-hero_eyebrow: 'New season womenswear'
-hero_heading: 'Soft colour and easy silhouettes'
-hero_text: 'Dresses, tops, and sets for a calm everyday edit. Send an inquiry — nothing is charged.'
-hero_image: image/womenswear-hero.jpg
-about_heading: 'Womenswear Unveiled: Soft Layers and Colour'
-about_image: image/womenswear-about-1.jpg
-about_image_two: image/womenswear-about-2.jpg
-video_image: image/womenswear-video.jpg
+industry_label: Womenswear shop
+settings:
+  site_name: Quikbasket Womenswear
+  industry: womenswear
+  industry_label: Womenswear shop
+  logo: image/womenswear-logo.svg
+  logo_white: image/womenswear-logo-white.svg
+  footer_logo: image/womenswear-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Womenswear. All rights reserved.
+  seo_description: 'A demo womenswear shop: dresses, tops, knitwear, coats and shoes. Inquiry only — nothing is charged.'
+  theme_color: '#9D174D'
+  theme_color_soft: '#FCE8F0'
+  theme_color_dark: '#7A123C'
+  invoice_color: '#9D174D'
+  nav_new: New Arrivals
+  footer_photos:
+  - image/catalogues/womenswear/wrap-dress.webp
+  - image/catalogues/womenswear/silk-blouse.webp
+  - image/catalogues/womenswear/cable-cardigan.webp
+  - image/catalogues/womenswear/trench-coat.webp
+  - image/catalogues/womenswear/block-heels.webp
+  - image/catalogues/womenswear/slip-dress.webp
+  popup_image: image/catalogues/womenswear/scene-1.webp
+  header_image: image/catalogues/womenswear/striped-tee.webp

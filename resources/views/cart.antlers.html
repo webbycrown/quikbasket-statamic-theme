@@ -38,7 +38,7 @@
                                         <span class="inline-block w-1/3 md:hidden sm:text-base text-sm">Price</span>
                                         <p class="2xl:text-lg 1xl:text-[17px] sm:text-base text-sm">
                                             ${{ price }}
-                                            {{ if compare_price }}
+                                            {{ if compare_price and compare_price > price }}
                                             <span class="line-through text-gray-800/50 ms-2 text-sm">${{ compare_price }}</span>
                                             {{ /if }}
                                         </p>

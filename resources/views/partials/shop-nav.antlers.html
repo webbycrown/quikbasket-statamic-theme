@@ -22,13 +22,10 @@
     {{ /nav:header_menu }}
 {{ elseif variant == "home7" }}
     {{ partial:partials/menu-drop which="pages" :label="setting:pages_menu_label" id="pages" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_new" :label="setting:nav_new or 'New Arrivals'" id="new" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_best" :label="setting:nav_best or 'Best-Sellers'" id="best" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_clothing" :label="setting:nav_group or 'Clothing'" id="clothing" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_tops" :label="setting:nav_line1 or 'Tops & Sweaters'" id="tops" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_pants" :label="setting:nav_line2 or 'Pants & Jeans'" id="pants" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_outwear" :label="setting:nav_line3 or 'Outwear'" id="outwear" variant="home7" }}
-    {{ partial:partials/menu-drop which="h7_shoes" :label="setting:nav_line4 or 'Shoes & Bags'" id="shoes" variant="home7" }}
+    {{ partial:partials/menu-drop which="mega" :label="setting:nav_new or 'New Arrivals'" id="new" variant="home7" }}
+    {{ taxonomy:categories limit="5" }}
+        {{ partial:partials/menu-drop :which="slug" :label="title" :id="slug" variant="home7" }}
+    {{ /taxonomy:categories }}
 {{ elseif variant == "sidebar" }}
     {{ partial:partials/menu-drop which="pages" :label="setting:pages_menu_label" id="pages" variant="sidebar" }}
     {{ taxonomy:categories }}
@@ -36,11 +33,8 @@
     {{ /taxonomy:categories }}
 {{ else }}
     {{ partial:partials/menu-drop which="pages" :label="setting:pages_menu_label" id="pages" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_new" :label="setting:nav_new or 'New Arrivals'" id="new" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_best" :label="setting:nav_best or 'Best-Sellers'" id="best" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_clothing" :label="setting:nav_group or 'Clothing'" id="clothing" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_tops" :label="setting:nav_line1 or 'Tops & Sweaters'" id="tops" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_pants" :label="setting:nav_line2 or 'Pants & Jeans'" id="pants" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_outwear" :label="setting:nav_line3 or 'Outwear'" id="outwear" :variant="variant" }}
-    {{ partial:partials/menu-drop which="h7_shoes" :label="setting:nav_line4 or 'Shoes & Bags'" id="shoes" :variant="variant" }}
+    {{ partial:partials/menu-drop which="mega" :label="setting:nav_new or 'New Arrivals'" id="new" :variant="variant" }}
+    {{ taxonomy:categories limit="5" }}
+        {{ partial:partials/menu-drop :which="slug" :label="title" :id="slug" :variant="variant" }}
+    {{ /taxonomy:categories }}
 {{ /if }}

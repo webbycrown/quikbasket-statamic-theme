@@ -21,7 +21,7 @@
 <section class="relative 1xl:py-[30px] md:py-[25px] py-[20px]">
     <div class="sm:hidden block">
         <img decoding="async" loading="eager"
-            src="{{ partial:partials/media-url :file="image" fallback="image/blog-news-3.webp" }}"
+            src="{{ partial:partials/media-url :file="image" }}"
             alt="{{ title }}" class="w-full h-full object-cover">
     </div>
     <div class="container">
@@ -92,7 +92,7 @@
                                     <div class="flex gap-[14px] items-center group">
                                         <a href="{{ url }}" class="shrink-0 w-20 h-20 overflow-hidden">
                                             <img decoding="async" loading="lazy"
-                                                src="{{ partial:partials/media-url :file="image" fallback="image/popular post 1.webp" }}"
+                                                src="{{ partial:partials/media-url :file="image" }}"
                                                 alt="{{ title }}" class="w-full h-full object-cover">
                                         </a>
                                         <div class="grid gap-1 min-w-0">
@@ -131,13 +131,9 @@
                                 <hr class="w-4 border" />
                             </div>
                             <div class="grid 1xl:gap-[9px] gap-[7px] 2xl:grid-cols-4 grid-cols-3">
-                                {{ partial:partials/blog-ig-tile file="blog detail 1.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 2.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 3.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 4.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 5.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 6.webp" }}
-                                {{ partial:partials/blog-ig-tile file="blog detail 7.webp" }}
+                                {{ setting:footer_photos }}
+                                {{ partial:partials/blog-ig-tile }}
+                                {{ /setting:footer_photos }}
                             </div>
                         </div>
                     </div>
@@ -147,7 +143,7 @@
                         <!-- MAIN BANNER -->
                         <div class="1xl:h-[600px] xl:h-[530px] lg:h-[473px] md:h-[490px] h-[405px] sm:block hidden">
                             <img decoding="async" loading="eager"
-                                src="{{ partial:partials/media-url :file="image" fallback="image/blog-news-3.webp" }}"
+                                src="{{ partial:partials/media-url :file="image" }}"
                                 alt="{{ title }}" class="w-full h-full object-cover">
                         </div>
 
@@ -168,46 +164,6 @@
                             <div class="multi-p 2xl:text-lg text-base leading-7 prose-blog">
                                 {{ content }}
                             </div>
-                        </div>
-
-                        <!-- IMAGE WITH TEXT (layout chrome from HTML) -->
-                        <div class="flex md:flex-row flex-col items-center 1xl:gap-[50px] xl:gap-[40px] gap-6 w-full">
-                            <div class="1xl:h-[545px] lg:h-[560px] md:h-[470px] sm:h-[500px] h-[410px] xl:w-[45%] md:w-1/2 w-full">
-                                <img decoding="async" loading="lazy" src="/assets/image/blog-detail-1.webp"
-                                    alt="" class="w-full h-full object-cover" aria-hidden="true">
-                            </div>
-                            <div class="flex flex-col 2xl:gap-[25px] 1xl:gap-[22px] xl:gap-[18px] lg:gap-[10px] sm:gap-[15px] gap-[10px] md:w-[55%] w-full 1xl:pb-[58px] 1xl:pt-[46px]">
-                                <h2 class="1xl:text-[25px] lg:text-[22px] md:text-[20px] sm:text-[22px] text-[20px]">
-                                    Streetwear Meets Luxury: The Ultimate Style Statement
-                                </h2>
-                                <div class="multi-p">
-                                    <p>When a leading luxury house teamed up with a renowned streetwear label, the fashion world took notice. This collaboration combined the best of both worlds, with luxury craftsmanship meeting urban style.</p>
-                                    <p>Artistic collaborations have always been a significant trend in fashion. A famous designer joined forces with a contemporary artist to create a line that blurs the lines between fashion and art.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- QUOTE + PAIR IMAGES -->
-                        <div class="grid 2xl:gap-[50px] 1xl:gap-10 xl:gap-8 gap-6 1xl:mt-[70px] xl:mt-[55px] lg:mt-[45px] sm:mt-[35px] mt-[25px] xl:mb-[42px] lg:mb-[35px] sm:mb-[30px] mb-[25px]">
-                            <div class="flex sm:flex-row flex-col sm:items-center items-start 2xl:gap-10 1xl:gap-8 md:gap-6 gap-4 bg-violet-400 border-l-2 border-violet-900
-                                    2xl:py-[30px] 1xl:py-7 xl:py-6 md:py-5 py-3.5 2xl:px-[50px] 1xl:px-11 xl:px-9 px-6">
-                                <img src="/assets/image/comment.svg" alt="" class="sm:w-auto w-[30px]" aria-hidden="true">
-                                <p class="1xl:leading-9 lg:leading-7 leading-6 2xl:text-[22px] 1xl:text-[19px] xl:text-[17px] md:text-base text-[15px]">
-                                    "When two creative forces come together, the result is magic. This year's collaborations have shown that the future of fashion lies in innovation and partnership."
-                                </p>
-                            </div>
-                            <p>This year's fashion landscape has been defined by groundbreaking designer collaborations that blend diverse aesthetics and push creative boundaries. From luxury brands teaming up with streetwear icons to eco-conscious partnerships, these collections bring fresh designs to the forefront.</p>
-                            <div class="flex sm:flex-row flex-col 1xl:gap-[26px] sm:gap-4 gap-[15px] w-full xl:h-[317px] md:h-[250px] sm:h-[235px]">
-                                <div class="1xl:w-[70%] sm:w-[60%]">
-                                    <img decoding="async" loading="lazy" src="/assets/image/blog-detail-shirt.webp" alt=""
-                                        class="w-full h-full object-cover" aria-hidden="true">
-                                </div>
-                                <div class="1xl:w-[30%] sm:w-[40%]">
-                                    <img decoding="async" loading="lazy" src="/assets/image/blog-detail-belt.webp" alt=""
-                                        class="w-full h-full object-cover" aria-hidden="true">
-                                </div>
-                            </div>
-                            <p>One of the standout collaborations this year was between a luxury heritage brand and a cutting-edge streetwear designer. This partnership redefined luxury, blending classic craftsmanship with bold urban influences.</p>
                         </div>
 
                         <!-- TAGS + SHARE -->

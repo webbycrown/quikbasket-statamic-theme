@@ -1,14 +1,25 @@
 industry: homeware
-industry_label: 'Homeware shop'
-theme_color: '#0F766E'
-theme_color_soft: '#CCFBF1'
-theme_color_dark: '#115E59'
-seo_description: 'A homeware demo catalogue. Nothing is charged.'
-hero_eyebrow: 'Objects for the table'
-hero_heading: 'Quiet pieces for rooms you live in'
-hero_text: 'Bowls, linen, candles, and trays for the table. Send an inquiry — nothing is charged.'
-hero_image: image/homeware-hero.jpg
-about_heading: 'Homeware Unveiled: Table and Room'
-about_image: image/homeware-about-1.jpg
-about_image_two: image/homeware-about-2.jpg
-video_image: image/homeware-video.jpg
+industry_label: Homeware shop
+settings:
+  site_name: Quikbasket Homeware
+  industry: homeware
+  industry_label: Homeware shop
+  logo: image/homeware-logo.svg
+  logo_white: image/homeware-logo-white.svg
+  footer_logo: image/homeware-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Homeware. All rights reserved.
+  seo_description: 'A demo homeware shop: tableware, linen, lighting, storage and decor. Inquiry only — nothing is charged.'
+  theme_color: '#0F766E'
+  theme_color_soft: '#CCFBF1'
+  theme_color_dark: '#115E59'
+  invoice_color: '#0F766E'
+  nav_new: New In
+  footer_photos:
+  - image/catalogues/homeware/stoneware-bowl.webp
+  - image/catalogues/homeware/linen-cushion.webp
+  - image/catalogues/homeware/table-lamp.webp
+  - image/catalogues/homeware/woven-basket.webp
+  - image/catalogues/homeware/speckled-vase.webp
+  - image/catalogues/homeware/ceramic-mugs.webp
+  popup_image: image/catalogues/homeware/scene-1.webp
+  header_image: image/catalogues/homeware/linen-throw.webp

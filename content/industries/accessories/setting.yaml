@@ -1,14 +1,25 @@
 industry: accessories
-industry_label: 'Accessories shop'
-theme_color: '#0369A1'
-theme_color_soft: '#E0F2FE'
-theme_color_dark: '#075985'
-seo_description: 'An accessories demo catalogue. Nothing is charged.'
-hero_eyebrow: 'Bags, shades, finishes'
-hero_heading: 'Accessories that finish the look'
-hero_text: 'Bags, sunglasses, and small leather goods. Send an inquiry — nothing is charged.'
-hero_image: image/accessories-hero.jpg
-about_heading: 'Accessories Unveiled: The Last Detail'
-about_image: image/accessories-about-1.jpg
-about_image_two: image/accessories-about-2.jpg
-video_image: image/accessories-video.jpg
+industry_label: Accessories shop
+settings:
+  site_name: Quikbasket Accessories
+  industry: accessories
+  industry_label: Accessories shop
+  logo: image/accessories-logo.svg
+  logo_white: image/accessories-logo-white.svg
+  footer_logo: image/accessories-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Accessories. All rights reserved.
+  seo_description: 'A demo accessories shop: bags, sunglasses, belts, scarves and small leather goods. Inquiry only — nothing is charged.'
+  theme_color: '#0369A1'
+  theme_color_soft: '#E0F2FE'
+  theme_color_dark: '#075985'
+  invoice_color: '#0369A1'
+  nav_new: New Arrivals
+  footer_photos:
+  - image/catalogues/accessories/leather-tote.webp
+  - image/catalogues/accessories/round-sunglasses.webp
+  - image/catalogues/accessories/leather-belt.webp
+  - image/catalogues/accessories/silk-scarf.webp
+  - image/catalogues/accessories/card-holder.webp
+  - image/catalogues/accessories/crossbody.webp
+  popup_image: image/catalogues/accessories/scene-1.webp
+  header_image: image/catalogues/accessories/aviators.webp

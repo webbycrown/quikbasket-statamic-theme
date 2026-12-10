@@ -11,13 +11,13 @@ data:
   email: info@quikbasket.example
   address: '120 Market Street, Portland'
   map_url: 'https://maps.google.com/?q=120+Market+Street+Portland'
-  copyright: '© Copyright 2024 Quikbasket. All rights reserved.'
-  seo_description: A multi-department shop for clothing, home, and everyday goods.
+  copyright: '© Copyright 2024 Quikbasket Fashion. All rights reserved.'
+  seo_description: 'A demo fashion shop: tops, dresses, jeans, outerwear, shoes and bags. Inquiry only — nothing is charged.'
   facebook_url: 'https://www.facebook.com/'
   instagram_url: 'https://www.instagram.com/'
   instagram_token: ''
   instagram_user_id: ''
-  inquiry_button: Send inquiry
+  inquiry_button: 'Send inquiry'
   inquiry_success: 'Thanks. This inquiry was saved. Nothing was charged.'
   comment_button: Submit
   comment_success: 'Thanks — your comment was sent. An editor will review it before it appears on the page.'
@@ -26,39 +26,39 @@ data:
   pinterest_url: 'https://www.pinterest.com/'
   linkedin_url: 'https://www.linkedin.com/'
   whatsapp_url: 'https://web.whatsapp.com/'
-  newsletter_heading: Sign Up For Email
+  newsletter_heading: 'Sign Up For Email'
   newsletter_text: 'Notes from the shop. This box does not start a mailing list.'
   footer_intro: 'Browse the collection and send an inquiry. Nothing is charged.'
-  contact_heading: Get in Touch
+  contact_heading: 'Get in Touch'
   contact_text: 'Send a message from the contact page. Nothing is charged.'
-  news_heading: Latest News
+  news_heading: 'Latest News'
   instagram_heading: Instagram
   footer_photos:
-    - image/purse-footer.webp
-    - image/shoes-footer.webp
-    - image/dresses-footer.webp
-    - image/makeup-footer.webp
-    - image/gift-footer.webp
-    - image/coat-footer.webp
+    - image/catalogues/menswear/oxford-shirt.webp
+    - image/catalogues/womenswear/wrap-dress.webp
+    - image/catalogues/menswear/straight-jeans.webp
+    - image/catalogues/menswear/wool-overcoat.webp
+    - image/catalogues/fashion/bag.webp
+    - image/catalogues/menswear/linen-shirt.webp
   company_heading: Company
-  services_heading: Our Services
+  services_heading: 'Our Services'
   provided_heading: Provided
   resources_heading: Resources
   support_heading: 'Help & Support'
-  general_heading: General Links
+  general_heading: 'General Links'
   helpful_heading: Helpful
   following_heading: Following
   about_heading: About
   header_promo_text: 'Free Express Shipping on orders $200!'
   header_promo_button: 'Click and Shop Now.'
   pages_menu_label: Pages
-  popup_heading: Subscribe for our Newsletter
+  popup_heading: 'Subscribe for our Newsletter'
   popup_text: 'Leave your email and the shop will keep it with your inquiry. Nothing is sent as a mailing list.'
   popup_button: Subscribe
-  cookie_heading: Cookie Policy
+  cookie_heading: 'Cookie Policy'
   cookie_text: 'Cookies help the site remember this notice. Read the privacy page for the shop copy.'
   cookie_accept: 'Yes, I Accept'
-  cookie_manage: Manage Settings
+  cookie_manage: 'Manage Settings'
   invoice_color: '#247A4D'
   coupons:
     -
@@ -76,7 +76,7 @@ data:
   shipping_options:
     -
       type: option
-      label: Free Shipping
+      label: 'Free Shipping'
       price: 0
     -
       type: option
@@ -86,3 +86,9 @@ data:
       type: option
       label: Express
       price: 19
+  theme_color: '#247A4D'
+  theme_color_soft: '#EBF4F1'
+  theme_color_dark: '#1B5E3B'
+  nav_new: 'New Arrivals'
+  popup_image: image/catalogues/fashion/scene-1.webp
+  header_image: image/catalogues/womenswear/slip-dress.webp

@@ -1,0 +1,11 @@
+tree:
+- title: Shirts
+  url: /categories/shirts
+- title: Knitwear
+  url: /categories/knitwear
+- title: Denim
+  url: /categories/denim
+- title: Coats & Jackets
+  url: /categories/coats-jackets
+- title: Footwear
+  url: /categories/footwear

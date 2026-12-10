@@ -1392,16 +1392,7 @@ fields:
                     display: Posts
             shop_listing:
               display: Shop
-              fields:
-                -
-                  handle: layout
-                  field:
-                    type: select
-                    display: Layout
-                    options:
-                      grid: Grid
-                      catalog: Catalog
-                    default: grid
+              fields: []
             blog_listing:
               display: Journal
               fields:

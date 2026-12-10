@@ -1,14 +1,25 @@
 industry: menswear
-industry_label: 'Menswear shop'
-theme_color: '#1B4F72'
-theme_color_soft: '#E8F1F8'
-theme_color_dark: '#143B56'
-seo_description: 'A menswear demo catalogue. Nothing is charged.'
-hero_eyebrow: 'New season menswear'
-hero_heading: 'Sharp layers for the week ahead'
-hero_text: 'Shirts, knits, denim, and outerwear for a clean everyday edit. Send an inquiry — nothing is charged.'
-hero_image: image/menswear-hero.jpg
-about_heading: 'Menswear Unveiled: Cuts Made for Daily Wear'
-about_image: image/menswear-about-1.jpg
-about_image_two: image/menswear-about-2.jpg
-video_image: image/menswear-video.jpg
+industry_label: Menswear shop
+settings:
+  site_name: Quikbasket Menswear
+  industry: menswear
+  industry_label: Menswear shop
+  logo: image/menswear-logo.svg
+  logo_white: image/menswear-logo-white.svg
+  footer_logo: image/menswear-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Menswear. All rights reserved.
+  seo_description: 'A demo menswear shop: shirts, knitwear, denim, coats and shoes. Inquiry only — nothing is charged.'
+  theme_color: '#1B4F72'
+  theme_color_soft: '#E8F1F8'
+  theme_color_dark: '#143B56'
+  invoice_color: '#1B4F72'
+  nav_new: New Arrivals
+  footer_photos:
+  - image/catalogues/menswear/oxford-shirt.webp
+  - image/catalogues/menswear/merino-crew.webp
+  - image/catalogues/menswear/straight-jeans.webp
+  - image/catalogues/menswear/wool-overcoat.webp
+  - image/catalogues/menswear/leather-derby.webp
+  - image/catalogues/menswear/linen-shirt.webp
+  popup_image: image/catalogues/menswear/scene-1.webp
+  header_image: image/catalogues/menswear/shawl-cardigan.webp

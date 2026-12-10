@@ -58,13 +58,36 @@ php please quikbasket:setup fashion
 # or: menswear | womenswear | kids | streetwear | jewellery | beauty | accessories | homeware
 ```
 
-This sets `Setting.industry`, replaces sample products (and matching journal titles), updates the home hero copy, and refreshes the Stache. If you skip it, the default pack is **fashion**.
+The kit installs with the **fashion** catalogue. Each catalogue lives in `content/industries/{slug}` and brings its own products, journal posts, categories, shop menu, Home / Home two to seven / About pages, and Setting values (site name, logos, theme colours, SEO description, New Arrivals label, footer photos, popup and header images). Its photographs are in `public/assets/image/catalogues/{slug}`.
 
-The command asks before it deletes products and journal entries. Pass `--force` to skip that question:
+The command only copies content files. Before it runs, it lists exactly what it replaces:
+
+- every Products entry, every Journal entry, and every Categories term (replaced by the catalogue's own)
+- the Shop menu navigation tree
+- the pages home, home-two, home-three, home-four, home-five, home-six, home-seven, and about
+- these Setting fields: site_name, industry, industry_label, logo, logo_white, footer_logo, copyright, seo_description, theme_color, theme_color_soft, theme_color_dark, invoice_color, nav_new, footer_photos, popup_image, header_image
+
+It does not write any file under `public/assets`, and it leaves other pages and Setting fields alone. Edits to the replaced entries, pages, and fields are lost, so run it before you customise the site. `php please quikbasket:setup fashion` returns the shipped fashion content exactly.
+
+The command asks before it changes anything. Pass `--force` to skip that question:
 
 ```bash
 php please quikbasket:setup jewellery --force
 ```
+
+| Catalogue | Products | Categories |
+|---|---|---|
+| fashion | 35 | Tops & Knits, Dresses, Jeans & Trousers, Outerwear, Shoes & Accessories |
+| menswear | 10 | Shirts, Knitwear, Denim, Coats & Jackets, Footwear |
+| womenswear | 10 | Dresses, Tops, Knitwear, Outerwear, Shoes |
+| kids | 10 | Tees, Dresses, Sets, Outerwear, Shoes & Boots |
+| streetwear | 10 | Tees & Graphics, Hoodies, Denim & Cargos, Jackets, Trainers |
+| jewellery | 14 | Necklaces, Pendants, Rings, Earrings, Bracelets |
+| beauty | 10 | Face, Lips, Eyes, Body, Tools |
+| accessories | 10 | Bags, Sunglasses, Belts, Scarves, Small Leather Goods |
+| homeware | 10 | Table, Linen, Lighting, Storage, Decor |
+
+Fashion ships 14 journal posts; every other catalogue ships 4 posts written for that catalogue. Every product has its own photograph, and a struck-through "was" price only shows when the compare price is higher than the price.
 
 The install post-hook adds `QuikbasketServiceProvider` to `bootstrap/providers.php` when possible (it does not replace `AppServiceProvider`). If it is missing, register it yourself:
 
@@ -91,9 +114,9 @@ Setting globals ship in both layouts: `data:` in `content/globals/setting.yaml` 
 |---|---|---|
 | Home | / | Theme sections for the hero, categories, about, products, video, trending, quotes, sale, service notes, and photos |
 | Home two to seven | /home-two through /home-seven | Each page is its own stack of Theme sections. Product rows use the Products collection. Journal rows use the Journal collection. |
-| Shop | /shop | Products collection. Grid or catalog from the Shop layout field. |
-| Category | /categories/tops and the other category terms | Categories taxonomy. The New Arrivals menu lists these terms. |
-| Product | /products/cotton-sweater | Gallery, short text, price, and related products on the product |
+| Shop | /shop | Products collection with search, category, price, and sort filters. |
+| Category | /categories/tops-knits and the other category terms | Categories taxonomy. The header menu lists these terms after New Arrivals. |
+| Product | /products/oxford-shirt | Gallery, short text, price, and related products on the product |
 | Checkout | /checkout | Cart summary plus inquiry (name, email, phone, address, notes). No card fields. Nothing is charged. |
 | Inquiry received | /order-received | Confirmation with View Order and Download invoice |
 | Inquiry / invoice | /order/{id} and /order/{id}/invoice | View the saved inquiry; invoice URL downloads a PDF directly |
@@ -109,7 +132,7 @@ Setting globals ship in both layouts: `data:` in `content/globals/setting.yaml` 
 
 ## Globals
 
-Setting holds the site name, logo, light logo, footer logo, favicon, phone, email, address, map URL, copyright, social URLs, inquiry and comment button/success sentences, header promo text, footer column headings (including About / Following / Contact), footer photos, invoice PDF color (hex), demo coupons (SAVE10 / SAVE20 by default), cart shipping options, and the footer, popup, and cookie sentences. Coupon and shipping amounts only change the on-screen cart total. Nothing is charged.
+Setting holds the site name, logo, light logo, footer logo, favicon, phone, email, address, map URL, copyright, social URLs, inquiry and comment button/success sentences, header promo text, footer column headings (including About / Following / Contact), footer photos, popup and header images, invoice PDF color (hex), demo coupons (SAVE10 / SAVE20 by default), cart shipping options, and the footer, popup, and cookie sentences. Coupon and shipping amounts only change the on-screen cart total. Nothing is charged.
 
 The Instagram photo rows on Home, Home three, and Home six stay as those pictures until Setting has an access token for a professional Instagram account. With that token, those rows play the account reels and link to each reel. A Facebook Page connection can also set the user id on that same Setting section. Leave the token blank to keep the photos.
 
@@ -126,13 +149,35 @@ Categories is a taxonomy on Products.
 
 Visitor comments on journal posts are rejected unless the linked entry is in the Journal (blogs) collection. The form stores that entry ID. New comments stay unpublished until an editor publishes them in the Control Panel.
 
-Third-party scripts, the font licence, and the photograph note are listed in THIRD_PARTY.md.
+Third-party scripts, the font licence, and the source of every image under `public/assets/image` are listed in THIRD_PARTY.md.
+
+## Tailwind source
+
+`public/assets/css/styles.css` is compiled with Tailwind CSS 3 from `resources/tailwind/`. To rebuild after changing templates:
+
+```bash
+cd resources/tailwind
+npm install
+npm run build
+```
+
+The build scans `resources/views`, `content`, and the theme scripts and writes `public/assets/css/styles.css`. It drops utility classes no template uses, so compare your pages before you deploy the rebuilt file, then bump the `?v=` query on `styles.css` in `resources/views/layout.antlers.html`.
 
 ## Support
 
 Questions and issues: [github.com/webbycrown/quikbasket-statamic-theme/issues](https://github.com/webbycrown/quikbasket-statamic-theme/issues) or [WebbyCrown](https://www.webbycrown.com/custom-statamic-development-services-company/).
 
 ## Changelog
+
+### v1.0.5
+
+- `quikbasket:setup` copies content files only. Catalogue photographs live in `public/assets/image/catalogues/{slug}` and are never overwritten; switching back to fashion restores the shipped site. The confirmation lists every entry, page, menu, and Setting field it replaces.
+- Every catalogue ships its own products (each with its own photograph), journal posts, categories, shop menu, and pages. Category slugs match their titles.
+- All stock and scenery photographs are removed. Every shipped image and its source is listed in THIRD_PARTY.md.
+- The "was" price only shows when the compare price is higher than the price.
+- Popup and header images are Setting fields. Journal Instagram tiles use the Setting footer photos. Journal sidebars list the Categories taxonomy.
+- The Shop page no longer repeats "Shop" in its breadcrumb.
+- The Tailwind source ships in `resources/tailwind/`.
 
 ### v1.0.4
 
@@ -163,6 +208,6 @@ Questions and issues: [github.com/webbycrown/quikbasket-statamic-theme/issues](h
 - Header and shop menus use `nav:header_menu` and the Categories taxonomy instead of hard-coded paths.
 - Popular journal posts and contact/shop/home links resolve from entries.
 - Unused Font Awesome and duplicate Alpine (`cdn.min.js`) files are removed. `THIRD_PARTY.md` matches the scripts that ship.
-- Product and lifestyle photographs are free Unsplash demo images (via Lorem Picsum). Details and licences are in THIRD_PARTY.md. The kit does not ship a demo video file.
+- Demo photographs added (since replaced by original images; see THIRD_PARTY.md). The kit does not ship a demo video file.
 - A checkout inquiry empties the session cart after it is saved. The contact form does not.
 - Home pages use Theme sections. Installation notes are in the README.

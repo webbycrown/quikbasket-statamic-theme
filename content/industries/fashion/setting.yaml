@@ -1,11 +1,25 @@
 industry: fashion
-industry_label: 'Fashion shop'
-theme_color: '#247A4D'
-theme_color_soft: '#EBF4F1'
-theme_color_dark: '#1B5E3B'
-seo_description: 'A fashion shop demo for clothing and everyday style. Nothing is charged.'
-hero_eyebrow: '45% off - SALE IN LIVE'
-hero_heading: 'Elevate Your Style: Discover the Latest Trends'
-hero_text: 'Discover the latest trends, timeless classics, and exclusive collections designed to elevate your style.'
-hero_image: image/Hero.webp
-about_heading: 'Fashion Unveiled: The Story Behind the Style'
+industry_label: Fashion shop
+settings:
+  site_name: Quikbasket Fashion
+  industry: fashion
+  industry_label: Fashion shop
+  logo: image/fashion-logo.svg
+  logo_white: image/fashion-logo-white.svg
+  footer_logo: image/fashion-logo-white.svg
+  copyright: © Copyright 2024 Quikbasket Fashion. All rights reserved.
+  seo_description: 'A demo fashion shop: tops, dresses, jeans, outerwear, shoes and bags. Inquiry only — nothing is charged.'
+  theme_color: '#247A4D'
+  theme_color_soft: '#EBF4F1'
+  theme_color_dark: '#1B5E3B'
+  invoice_color: '#247A4D'
+  nav_new: New Arrivals
+  footer_photos:
+  - image/catalogues/menswear/oxford-shirt.webp
+  - image/catalogues/womenswear/wrap-dress.webp
+  - image/catalogues/menswear/straight-jeans.webp
+  - image/catalogues/menswear/wool-overcoat.webp
+  - image/catalogues/fashion/bag.webp
+  - image/catalogues/menswear/linen-shirt.webp
+  popup_image: image/catalogues/fashion/scene-1.webp
+  header_image: image/catalogues/womenswear/slip-dress.webp

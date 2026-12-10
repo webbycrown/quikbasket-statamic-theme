@@ -29,8 +29,8 @@
 
                 <!-- Right section with image -->
                 <div class="w-1/3 bg-gray-700 hidden lg:flex items-center justify-center ">
-                    <img decoding="async" loading="lazy" src="/assets/image/header-img.webp" alt="Sidebar Image"
-                        class="w-full h-full">
+                    {{ if setting:header_image }}<img decoding="async" loading="lazy" src="{{ partial:partials/media-url :file="setting:header_image" }}" alt=""
+                        class="w-full h-full object-cover">{{ /if }}
                 </div>
             </aside>
 
