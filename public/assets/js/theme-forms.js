@@ -334,13 +334,17 @@
       }
     }).fail(function (xhr) {
       var msg = 'Please check the form and try again.';
-      var errors = xhr.responseJSON && xhr.responseJSON.errors ? xhr.responseJSON.errors : null;
-      if (errors) {
+      var json = xhr.responseJSON || {};
+      // Statamic sends `error` keyed by field and `errors` as a flat list of messages.
+      var keyed = json.error && typeof json.error === 'object' ? json.error
+        : (json.errors && !Array.isArray(json.errors) ? json.errors : null);
+      var list = Array.isArray(json.errors) ? json.errors : (keyed ? Object.values(keyed).flat() : []);
+      if (keyed || list.length) {
         if ($form.hasClass('js-checkout-form')) {
-          applyServerFieldErrors($form, errors);
-          msg = 'Please fix the required fields highlighted below.';
+          applyServerFieldErrors($form, keyed || {});
+          msg = keyed && keyed.cart ? [].concat(keyed.cart)[0] : 'Please fix the required fields highlighted below.';
         } else {
-          msg = Object.values(errors).flat().join(' ');
+          msg = list.join(' ');
         }
       }
       $alert.text(msg).addClass('is-visible');

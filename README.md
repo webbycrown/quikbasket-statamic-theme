@@ -6,6 +6,8 @@ Quikbasket is a multi-department shop starter kit with nine catalogues: fashion,
 
 [https://quickbasket-statmic.webbydemo.in](https://quickbasket-statmic.webbydemo.in)
 
+The demo runs the current release, v1.0.4. Pick a catalogue on the first page.
+
 Shoppers send an inquiry from the contact page or checkout. Journal posts take moderated comments. Nothing is charged and no card is taken. The kit ships two forms (inquiry and comment), so use **Statamic Pro** (Statamic Core includes one form).
 
 Sign in and sign up use Statamic users. The password is hashed. A new account does not get Control Panel access. Forgot password emails a reset link when the site mail is configured.
@@ -15,6 +17,18 @@ Sign in and sign up use Statamic users. The password is hashed. A new account do
 Signed-in shoppers use `/account` like the HTML dashboard: Profile (name, email, password), Orders (sample inquiry rows — nothing is charged), Addresses (saved in the browser for that email), and Logout. `/account/orders` opens the Orders tab.
 
 The heart and bag icons on a product save that product in the browser session and show it on /wishlist or /cart. Nothing is charged. The list lasts for the visit.
+
+## Checkout inquiries
+
+When a shopper sends an inquiry from /checkout, the server copies the session cart into that submission before it is saved and emailed:
+
+- **Inquiry reference** — the same number the shopper sees on the confirmation page and invoice
+- **Cart** — one line per product with quantity, size, colour, variant SKU, unit price, and line total, then the subtotal, any coupon, and the inquiry total
+- **Inquiry total** — marked "not charged"
+
+Editors see these as read-only fields under Forms → Inquiry, and the shop notification email lists them under the shopper's details. The cart is read on the server, so any cart values posted from the browser are ignored. Checkout is refused when the cart is empty, and a size or colour must match the product's Variants or its Sizes / Colors lists. Contact-page inquiries have no cart fields.
+
+The notification goes to the `to:` address in `resources/forms/inquiry.yaml` (default `info@quikbasket.example`). Change it and configure your site mail before launch.
 
 - /account
 - /account/orders
@@ -120,11 +134,23 @@ Questions and issues: [github.com/webbycrown/quikbasket-statamic-theme/issues](h
 
 ## Changelog
 
+### v1.0.4
+
+- Checkout inquiries save the server-side cart (products, quantities, size, colour, variant SKU, totals) and an inquiry reference on the submission. The Control Panel and the shop notification email both show them.
+- Browser-posted cart values are ignored, an empty cart cannot be checked out, and unknown size/colour options are rejected
+- Inquiry email has a subject and replies go to the shopper
+- Checkout shows server field errors next to the matching field
+
 ### v1.0.3
 
 - `composer.json` requires `statamic/cms: ^5.0 || ^6.0` so marketplace installs resolve on Statamic 6
 - README states Statamic 5 and 6 support (PHP 8.4+ for Statamic 6)
 - Install post-hook registers `QuikbasketServiceProvider` in `bootstrap/providers.php`
+
+### v1.0.2
+
+- Nine catalogue packs (`php please quikbasket:setup {slug}`) with per-catalogue theme colours
+- Account, checkout inquiry, product variants, and checkout field validation
 
 ### v1.0.1
 

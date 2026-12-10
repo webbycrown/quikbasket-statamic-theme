@@ -1,5 +1,5 @@
 {{ fields }}
 {{ if value }}
-<p><strong>{{ display }}:</strong> {{ value | entities }}</p>
+<p><strong>{{ display }}:</strong><br>{{ value | entities | nl2br }}</p>
 {{ /if }}
 {{ /fields }}

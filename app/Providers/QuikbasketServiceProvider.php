@@ -49,14 +49,26 @@ class QuikbasketServiceProvider extends ServiceProvider
             $handle = $event->submission->form()->handle();
 
             if ($handle === 'inquiry') {
-                if ((string) $event->submission->get('clear_cart') !== '1') {
+                $submission = $event->submission;
+                // Cart fields are written here only; never trust values posted by the browser.
+                foreach (['inquiry_reference', 'cart_summary', 'inquiry_total'] as $key) {
+                    $submission->remove($key);
+                }
+
+                if ((string) $submission->get('clear_cart') !== '1') {
                     return;
                 }
 
                 $cart = self::cartLines();
+                if ($cart['lines'] === []) {
+                    throw ValidationException::withMessages([
+                        'cart' => ['Your cart is empty. Add a product before you send a checkout inquiry.'],
+                    ]);
+                }
+
                 $totals = self::cartTotalsPayload(0);
                 $orderId = (string) random_int(10000, 99999);
-                $data = $event->submission->data();
+                $data = $submission->data();
                 $first = trim((string) ($data->get('first_name') ?? ''));
                 $last = trim((string) ($data->get('last_name') ?? ''));
                 $name = trim((string) ($data->get('name') ?? ''));
@@ -95,6 +107,10 @@ class QuikbasketServiceProvider extends ServiceProvider
                     'coupon' => $totals['coupon_code'],
                     'total' => '$'.number_format(max(0, (float) $totals['cart_subtotal'] - (float) $totals['cart_discount']), 2, '.', ''),
                 ];
+
+                $submission->set('inquiry_reference', '#'.$orderId);
+                $submission->set('cart_summary', self::cartSummaryText($cart['lines'], $totals, $order['total']));
+                $submission->set('inquiry_total', $order['total'].' (not charged)');
 
                 $orders = array_values(session('qb_orders', []));
                 array_unshift($orders, $order);
@@ -177,6 +193,14 @@ class QuikbasketServiceProvider extends ServiceProvider
 
                 if (! $key || ! $entry || $entry->collectionHandle() !== 'products') {
                     return response()->json(['message' => 'Unknown product'], 422);
+                }
+
+                if ($key === 'qb_cart') {
+                    $size = trim((string) $request->input('size', ''));
+                    $color = trim((string) $request->input('color', ''));
+                    if (($size !== '' || $color !== '') && ! QuikbasketServiceProvider::optionAllowed($entry, $size, $color)) {
+                        return response()->json(['message' => 'That option is not available for this product.'], 422);
+                    }
                 }
 
                 $ids = array_values(session($key, []));
@@ -407,6 +431,8 @@ class QuikbasketServiceProvider extends ServiceProvider
                 $choice = is_array($opts[$id] ?? null) ? $opts[$id] : [];
                 $size = trim((string) ($choice['size'] ?? ''));
                 $color = trim((string) ($choice['color'] ?? ''));
+                $sku = (string) (collect(self::productVariants($entry))
+                    ->first(fn ($row) => $row['size'] === $size && $row['color'] === $color)['sku'] ?? '');
                 $parts = array_values(array_filter([$size !== '' ? 'Size '.$size : '', $color !== '' ? 'Color '.$color : '']));
                 $title = (string) $entry->value('title');
                 if ($parts) {
@@ -416,6 +442,7 @@ class QuikbasketServiceProvider extends ServiceProvider
                 return [
                     'id' => $entry->id(),
                     'title' => $title,
+                    'name' => (string) $entry->value('title'),
                     'url' => $entry->url(),
                     'price' => number_format($price, 2, '.', ''),
                     'compare_price' => $regular !== null && $regular > $price
@@ -424,6 +451,7 @@ class QuikbasketServiceProvider extends ServiceProvider
                     'qty' => $qty,
                     'size' => $size,
                     'color' => $color,
+                    'sku' => $sku,
                     'line_total' => number_format($line, 2, '.', ''),
                     'image' => self::assetPath($entry->value('image') ?? $entry->get('image')),
                 ];
@@ -436,6 +464,75 @@ class QuikbasketServiceProvider extends ServiceProvider
             'lines' => $lines,
             'total' => number_format($total, 2, '.', ''),
         ];
+    }
+
+    /**
+     * Variant rows from the product, trimmed to size, color, and sku.
+     */
+    public static function productVariants($entry): array
+    {
+        return collect($entry->get('variants') ?? [])
+            ->filter(fn ($row) => is_array($row))
+            ->map(fn ($row) => [
+                'size' => trim((string) ($row['size'] ?? '')),
+                'color' => trim((string) ($row['color'] ?? '')),
+                'sku' => trim((string) ($row['sku'] ?? '')),
+            ])
+            ->filter(fn ($row) => $row['size'] !== '' || $row['color'] !== '')
+            ->values()
+            ->all();
+    }
+
+    /**
+     * True when the size/color pair is one the product offers (Variants, or the simple Sizes / Colors lists).
+     */
+    public static function optionAllowed($entry, string $size, string $color): bool
+    {
+        $variants = self::productVariants($entry);
+        if ($variants !== []) {
+            return collect($variants)->contains(fn ($row) => $row['size'] === $size && $row['color'] === $color);
+        }
+
+        $sizes = array_map(fn ($v) => trim((string) $v), (array) ($entry->get('sizes') ?? []));
+        $colors = array_map(fn ($v) => trim((string) $v), (array) ($entry->get('colors') ?? []));
+
+        return ($size === '' || in_array($size, $sizes, true))
+            && ($color === '' || in_array($color, $colors, true));
+    }
+
+    /**
+     * Plain-text cart for the saved inquiry and the shop notification email.
+     */
+    public static function cartSummaryText(array $lines, array $totals, string $total): string
+    {
+        $rows = [];
+        foreach (array_values($lines) as $i => $line) {
+            $options = array_values(array_filter([
+                ($line['size'] ?? '') !== '' ? 'Size: '.$line['size'] : '',
+                ($line['color'] ?? '') !== '' ? 'Color: '.$line['color'] : '',
+            ]));
+            if (($line['sku'] ?? '') !== '') {
+                $options[] = 'SKU: '.$line['sku'];
+            }
+            $rows[] = sprintf(
+                '%d. %s | Qty %d | %s | $%s each | Line $%s',
+                $i + 1,
+                $line['name'] ?? $line['title'] ?? 'Product',
+                (int) ($line['qty'] ?? 1),
+                $options ? implode(', ', $options) : 'No options selected',
+                $line['price'] ?? '0.00',
+                $line['line_total'] ?? '0.00'
+            );
+        }
+
+        $rows[] = '';
+        $rows[] = 'Subtotal: $'.($totals['cart_subtotal'] ?? '0.00');
+        if (($totals['coupon_code'] ?? '') !== '') {
+            $rows[] = 'Coupon '.$totals['coupon_code'].': -$'.($totals['cart_discount'] ?? '0.00');
+        }
+        $rows[] = 'Inquiry total: '.$total.' (not charged)';
+
+        return implode("\n", $rows);
     }
 
     public static function shippingOptions(): array

@@ -55,6 +55,19 @@ fields:
     handle: message
     field: { type: textarea, display: Message, validate: required }
   -
+    handle: inquiry_reference
+    field: { type: text, display: 'Inquiry reference', visibility: read_only }
+  -
+    handle: cart_summary
+    field:
+      type: textarea
+      display: Cart
+      instructions: 'Products, quantities, and selected options from the shopper''s cart at checkout. Saved by the server.'
+      visibility: read_only
+  -
+    handle: inquiry_total
+    field: { type: text, display: 'Inquiry total', visibility: read_only }
+  -
     handle: terms_agree
     field: { type: text, display: 'Terms agree', visibility: hidden }
   -
