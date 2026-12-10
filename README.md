@@ -6,7 +6,7 @@ Quikbasket is a multi-department shop starter kit with nine catalogues: fashion,
 
 [https://quickbasket-statmic.webbydemo.in](https://quickbasket-statmic.webbydemo.in)
 
-The demo runs the current release, v1.0.4. Pick a catalogue on the first page.
+The demo runs the current release, v1.0.5. Pick a catalogue on the first page.
 
 Shoppers send an inquiry from the contact page or checkout. Journal posts take moderated comments. Nothing is charged and no card is taken. The kit ships two forms (inquiry and comment), so use **Statamic Pro** (Statamic Core includes one form).
 
